@@ -11,12 +11,14 @@ export function generateStaticParams() {
   return packages.map((pkg) => ({ slug: pkg.id }));
 }
 
-export function generateMetadata({
+// Next.js 15+/16: route `params` are async (a Promise) and must be awaited.
+export async function generateMetadata({
   params,
 }: {
-  params: { slug: string };
-}): Metadata {
-  const pkg = getPackageById(params.slug);
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const pkg = getPackageById(slug);
   if (!pkg) return {};
 
   return {
@@ -25,12 +27,13 @@ export function generateMetadata({
   };
 }
 
-export default function PackageDetailPage({
+export default async function PackageDetailPage({
   params,
 }: {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }) {
-  const pkg = getPackageById(params.slug);
+  const { slug } = await params;
+  const pkg = getPackageById(slug);
   if (!pkg) notFound();
 
   const currentIndex = packages.findIndex((p) => p.id === pkg.id);
