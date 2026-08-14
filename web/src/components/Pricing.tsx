@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { packages } from "@/lib/packages";
 
 export default function Pricing() {
@@ -45,16 +46,24 @@ export default function Pricing() {
                 ))}
               </ul>
 
-              <a
-                href="#contact"
-                className={`mt-8 rounded-full px-6 py-3 text-center text-sm font-semibold transition ${
-                  pkg.highlighted
-                    ? "bg-emerald-500 text-slate-950 hover:bg-emerald-400"
-                    : "border border-white/15 text-slate-100 hover:border-white/30 hover:bg-white/5"
-                }`}
-              >
-                {pkg.cta}
-              </a>
+              <div className="mt-8 flex flex-col gap-3">
+                <a
+                  href="#contact"
+                  className={`rounded-full px-6 py-3 text-center text-sm font-semibold transition ${
+                    pkg.highlighted
+                      ? "bg-emerald-500 text-slate-950 hover:bg-emerald-400"
+                      : "border border-white/15 text-slate-100 hover:border-white/30 hover:bg-white/5"
+                  }`}
+                >
+                  {pkg.cta}
+                </a>
+                <Link
+                  href={`/packages/${pkg.id}`}
+                  className="text-center text-sm text-slate-400 underline-offset-4 hover:text-white hover:underline"
+                >
+                  View full details →
+                </Link>
+              </div>
             </div>
           ))}
         </div>

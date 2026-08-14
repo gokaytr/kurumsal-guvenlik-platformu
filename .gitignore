@@ -22,3 +22,7 @@ activity_log.jsonl
 Thumbs.db
 .vscode/*
 !.vscode/extensions.json
+
+# Transfer scratch (zip files used to sync from Claude)
+_to_delete/
+*.zip
