@@ -1,0 +1,51 @@
+version: "3.8"
+
+# TEMEL PAKET: Fleet (merkezi panel) + MySQL + Redis
+# Çalıştırmak için: docker compose up -d
+# Panel adresi: https://localhost:8080 (ilk çalıştırmada kurulum sihirbazı açılır)
+
+services:
+  mysql:
+    image: mysql:8.0
+    platform: linux/x86_64
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: fleetroot123
+      MYSQL_DATABASE: fleet
+      MYSQL_USER: fleet
+      MYSQL_PASSWORD: fleetpass123
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-pfleetroot123"]
+      interval: 5s
+      retries: 10
+
+  redis:
+    image: redis:7
+    restart: unless-stopped
+    volumes:
+      - redis-data:/data
+
+  fleet:
+    image: fleetdm/fleet:latest
+    restart: unless-stopped
+    depends_on:
+      - mysql
+      - redis
+    ports:
+      - "8080:8080"
+    environment:
+      FLEET_MYSQL_ADDRESS: mysql:3306
+      FLEET_MYSQL_DATABASE: fleet
+      FLEET_MYSQL_USERNAME: fleet
+      FLEET_MYSQL_PASSWORD: fleetpass123
+      FLEET_REDIS_ADDRESS: redis:6379
+      FLEET_SERVER_TLS: "false"
+      FLEET_LOGGING_JSON: "true"
+    command: >
+      sh -c "fleet prepare db && fleet serve"
+
+volumes:
+  mysql-data:
+  redis-data:

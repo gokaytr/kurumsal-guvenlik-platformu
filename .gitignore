@@ -1,0 +1,24 @@
+# Node / Next.js
+node_modules/
+.next/
+out/
+.vercel/
+
+# Env files
+.env
+.env.local
+.env*.local
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Agent runtime output
+activity_log.jsonl
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
